@@ -26,9 +26,9 @@ const users = [
   {id:"team3",username:"team_c",password:bcrypt.hashSync("team123",10),role:"team",teamId:"t3",name:"Warriors CC"}
 ];
 let teams = [
-  {id:"t1",name:"Royal Strikers",short:"RS",color:"#f59e0b",purse:20000,spent:0,players:[]},
-  {id:"t2",name:"Thunder XI",short:"TX",color:"#38bdf8",purse:20000,spent:0,players:[]},
-  {id:"t3",name:"Warriors CC",short:"WC",color:"#a78bfa",purse:20000,spent:0,players:[]}
+  {id:"t1",name:"Royal Strikers",short:"RS",color:"#f59e0b",purse:10000,spent:0,players:[]},
+  {id:"t2",name:"Thunder XI",short:"TX",color:"#38bdf8",purse:10000,spent:0,players:[]},
+  {id:"t3",name:"Warriors CC",short:"WC",color:"#a78bfa",purse:10000,spent:0,players:[]}
 ];
 let players = [
   {id:"p1",name:"Arjun Reddy",age:23,phone:"",category:"All-rounder",batting:"Right-hand",bowling:"Right-arm fast",basePrice:1000,photo:"",status:"approved",sold:false},
@@ -87,7 +87,7 @@ app.post("/api/auction/bid",teamUser,(req,res)=>{
   const team=teams.find(t=>t.id===req.session.user.teamId);
   const p=players.find(x=>x.id===auction.currentPlayerId);
   const amount=Number(req.body.amount);
-  const min=auction.currentBid+(auction.currentBid<1000?100:500);
+  const min=auction.currentBid+50;
   if(!team||!p)return res.status(400).json({error:"Auction state unavailable."});
   if(!Number.isFinite(amount)||amount<min)return res.status(400).json({error:`Minimum next bid is ₹${min.toLocaleString("en-IN")}.`});
   if(team.purse-team.spent<amount)return res.status(400).json({error:"Your team does not have enough purse for this bid."});
